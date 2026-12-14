@@ -104,7 +104,7 @@ def show_parcel(t: m.Tracking, now: datetime, prefix: str) -> None:
         st.error(t.message)
         return
     ins = analyse(t, now)
-    c1, c2, c3, c4 = st.columns(4)
+    c1, c2, c3, c4 = st.columns([1.5, 0.8, 0.8, 1.6])
     c1.metric("Status", f"{m.ICON[t.status]} {m.LABEL[t.status]}")
     c2.metric("Days in transit", f"{ins.days_in_transit:.1f}" if ins.days_in_transit is not None else "-")
     c3.metric("Last scan", ago(t.latest.time, now))
